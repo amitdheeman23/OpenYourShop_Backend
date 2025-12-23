@@ -1,13 +1,26 @@
 import express from 'express'
-import UserModel from '../model/user.js'
+import UserModel from '../models/user.js'
 import mongoose from 'mongoose'
 
 const router = express.Router()
 
 router.get('/seller', async (req, res) => {
-  const sellers = await UserModel.find({ role: 'seller' })
-  res.json(sellers)
-})
+  try {
+    const sellers = await UserModel.find({ role: 'seller' });
+
+    return res.status(200).json({
+      success: true,
+      sellerList: sellers,
+      message: sellers.length ? 'Seller list fetched successfully' : 'No sellers found',
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Internal server error',
+    });
+  }
+});
+
 
 router.get('/buyer', async (req, res) => {
   const buyer = await UserModel.find({ role: 'buyer' })

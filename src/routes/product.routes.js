@@ -1,8 +1,8 @@
 import express from 'express';
-import ProductModel from '../model/product.js';
-import UserModel from '../model/user.js';
+import ProductModel from '../models/product.js';
+import UserModel from '../models/user.js';
 import mongoose from 'mongoose';
-import product from '../model/product.js';
+import product from '../models/user.js';
 
 const router = express.Router();
 
